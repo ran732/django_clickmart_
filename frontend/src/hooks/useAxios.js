@@ -2,7 +2,7 @@ import axios from "axios";
 
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { api } from "../api";
+import { api, API_BASE_URL } from "../api";
 import useAuth from "./useAuth";
 
 // Flags to handle token refresh
@@ -80,7 +80,7 @@ export const useAxios = () => {
 const refreshAccessToken = async (setAuth, refreshToken, navigate) => {
   try {
     const response = await axios.post(
-      `${import.meta.env.VITE_SERVER_BASE_URL}/token/refresh/`, // Refresh expired access token
+      `${API_BASE_URL}/token/refresh/`, // Refresh expired access token
       { refresh: refreshToken }
     );
 
